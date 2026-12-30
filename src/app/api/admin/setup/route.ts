@@ -4,7 +4,7 @@ import { NETWORK, USDC } from "@/lib/config";
 import { toStroops } from "@/lib/gifts";
 import { MERCHANTS } from "@/lib/merchants";
 import { BASE_FEE, TX_TIMEOUT_SECONDS } from "@/lib/tx";
-import { fail, json, errorResponse } from "@/lib/server/http";
+import { fail, json } from "@/lib/server/http";
 import {
   horizon,
   horizonErrorMessage,
@@ -24,7 +24,7 @@ const SWAP_XLM = "2000";
 
 function authorized(req: Request): boolean {
   const expected = process.env.SETUP_TOKEN ?? "";
-  const given = req.headers.get("x-setup-token") ?? "";
+  const given = req.headers.get("x-setup-token") ?? new URL(req.url).searchParams.get("token") ?? "";
   if (expected.length < 16 || given.length !== expected.length) return false;
   return timingSafeEqual(Buffer.from(given), Buffer.from(expected));
 }
@@ -36,6 +36,15 @@ function authorized(req: Request): boolean {
  * reserves. Every step is skipped if it's already done.
  */
 export async function POST(req: Request) {
+  return runSetup(req);
+}
+
+/** Same as POST, for hosts where only GET is convenient: /api/admin/setup?token=... (testnet only). */
+export async function GET(req: Request) {
+  return runSetup(req);
+}
+
+async function runSetup(req: Request) {
   if (!authorized(req)) return fail("Not authorized.", 401);
   const steps: { step: string; result: string; hash?: string }[] = [];
   try {
@@ -116,8 +125,4 @@ export async function POST(req: Request) {
     steps.push({ step: "error", result: horizonErrorMessage(e) });
     return json({ ok: false, steps }, 500);
   }
-}
-
-export async function GET() {
-  return errorResponse(new Error("POST with an x-setup-token header."));
 }
