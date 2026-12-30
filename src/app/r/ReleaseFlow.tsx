@@ -78,6 +78,16 @@ export default function ReleaseFlow() {
     return () => clearInterval(t);
   }, [kit, refresh]);
 
+  // Re-check the chain the moment a lock expires, instead of waiting for the next poll.
+  const unlockAt = gifts?.nextUnlock ?? null;
+  const expired = unlockAt !== null && now >= unlockAt;
+  useEffect(() => {
+    if (kit && expired) {
+      const t = setTimeout(() => refresh(kit.pub), 1500);
+      return () => clearTimeout(t);
+    }
+  }, [kit, expired, refresh]);
+
   if (kitError)
     return (
       <main className="narrow">

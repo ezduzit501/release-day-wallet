@@ -13,11 +13,12 @@
   },
   "license": "MIT",
   "overrides": {
-    "ox": "0.14.27"
+    "ox": "0.14.27",
+    "@stellar/stellar-sdk": "16.4.1"
   },
   "dependencies": {
     "@stellar/mpp": "0.7.1",
-    "@stellar/stellar-sdk": "^15.1.0",
+    "@stellar/stellar-sdk": "16.4.1",
     "mppx": "0.6.31",
     "next": "^15.5.31",
     "qrcode": "^1.5.4",

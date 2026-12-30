@@ -220,11 +220,11 @@ export default function FamilyFlow() {
         <div className="row2">
           <div>
             <label htmlFor="pin">6-digit PIN</label>
-            <input id="pin" className="pin-input" inputMode="numeric" autoComplete="off" maxLength={6} value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, ""))} />
+            <input id="pin" className="pin-input masked" inputMode="numeric" autoComplete="off" maxLength={6} value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, ""))} />
           </div>
           <div>
             <label htmlFor="pin2">Again</label>
-            <input id="pin2" className="pin-input" inputMode="numeric" autoComplete="off" maxLength={6} value={pin2} onChange={(e) => setPin2(e.target.value.replace(/\D/g, ""))} />
+            <input id="pin2" className="pin-input masked" inputMode="numeric" autoComplete="off" maxLength={6} value={pin2} onChange={(e) => setPin2(e.target.value.replace(/\D/g, ""))} />
           </div>
         </div>
         <div className="hint">Tell them the PIN on a call or a visit. Never write it on the printed kit.</div>
