@@ -1,7 +1,31 @@
 {
   "network": "stellar:testnet",
-  "note": "Filled in after the live testnet run. See README > On-chain proof.",
-  "operator": null,
-  "merchants": {},
-  "transactions": []
+  "app": "https://release-day-wallet.vercel.app",
+  "usdc": {
+    "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+    "sac": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+  },
+  "operator": "GCH76PYTO66AJ7KWLCXVVJAU4TVKBVELRRJ4TQU7FGFM72R7XRNDIUJL",
+  "merchants": {
+    "transit": "GCMAZGGCFL3ARA4RTEFBMGIPYIJ374N2L6KN2C3KBZAY3J3OXI5QHGNW",
+    "phone": "GBZQROGMWF5RNFIPZPJRF4BWXNUFAN3GUPS44SMJDRQLKUCJTRZPTXOA",
+    "meal": "GDF2FFPTTMPDABLG5XYZ4VYHQCKGAVJW2SG3YXRTGN43YHC76UFJHPDO"
+  },
+  "testRun": {
+    "date": "2026-12-30",
+    "family": "GAFFAPWSBJG64HEDATDHQLXQLZEJIRQUYFQFBAWDK2SAGLIQ64CTSPUL",
+    "wallet": "GBOJ5WV7JGM7UOPG6RABJLK7RCL4AAIQYBWJWDHLSWNQEQLLG4LTTQNL",
+    "walletEndState": "11.0000000 USDC, 0 XLM, account and trustline reserves sponsored by the operator"
+  },
+  "transactions": [
+    { "label": "Setup: Friendbot funds the operator", "hash": "2c8d62b2d053cd73528f6f48fdb03b4f35f4a2f93bf137f21c3e4788b397e4b8" },
+    { "label": "Setup: operator adds a USDC trustline", "hash": "100f1b6fee01f8ce48dfced6d78a7ac60899674987a0ba584349e5b35b0ff76d" },
+    { "label": "Setup: operator swaps 2,000 XLM for test USDC on the Stellar DEX", "hash": "664bed433d274a85c740fe0eba61f9042320722fa9d731d2f87d9c87647c4ad1" },
+    { "label": "Setup: three demo merchant accounts opened with sponsored reserves", "hash": "13914e11f26d0aff09d9c572c263852edfba7ea871e85be37f193d5c00296417" },
+    { "label": "Demo family account opened with 30 test USDC", "hash": "86f83b8586d4c1059fc296f74aa7f0285554efc5728536c728694d588c3528d9" },
+    { "label": "Family locks $25 USDC until release time (claimable balance)", "hash": "f706d1c9eb671b3a2cbde8064fdaf28223e96286d0fbb29cad1775890f225d26" },
+    { "label": "Release day: wallet opened with 0 XLM, sponsored, gift claimed", "hash": "64ea56275bd9987b87b92bbeff2f173f28d7f313b40f493e0cce7ee672ac17c9" },
+    { "label": "MPP checkout: $6.00 bus pass, fee paid by operator", "hash": "8654949c8bc8dd388c52743bd0eed4bb8b49640d56bf64e6bff7444e1ffa0945" },
+    { "label": "MPP checkout: $8.00 meal, fee paid by operator", "hash": "917dc25810800129e8557c0ce6aa0594e10e63ace4acc3968651ebb8b2eddb46" }
+  ]
 }

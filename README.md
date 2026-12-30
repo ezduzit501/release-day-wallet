@@ -18,7 +18,7 @@ People leaving prison walk out with whatever the state gives them, often called 
 
 In October 2021 the CFPB ordered JPay, a prison financial services company, to pay $4 million in consumer redress and a $2 million penalty over fees on its release cards. The CFPB says about 1.2 million of those cards were issued since 2011, that people in some states were required to take their gate money on them, and that some fees were charged before the cards were even loaded. Sources: [CFPB press release](https://www.consumerfinance.gov/about-us/newsroom/cfpb-penalizes-jpay-for-siphoning-taxpayer-funded-benefits-intended-to-help-people-re-enter-society-after-incarceration), [consent order](https://files.consumerfinance.gov/f/documents/cfpb_jpay-llc_consent-order_2021-10.pdf).
 
-The first 72 hours out are when money matters most: a ride to the parole office, a phone that works, food. They're also when a person is least likely to have a bank account, an ID that a bank accepts, or a smartphone set up the way crypto wallets expect.
+The first 72 hours out are when money matters most: a ride to the parole office, a phone that works, food. Many people walk out without a bank account, without an ID a bank will accept, and without a phone set up the way crypto wallets expect.
 
 ## Who it's for
 
@@ -146,7 +146,28 @@ Other commands: `npm run typecheck`, `npm run build`, `npm start`.
 ## On-chain proof (Stellar testnet)
 
 <!-- PROOF:START -->
-Filled in from the end-to-end runs. Every hash opens on https://stellar.expert/explorer/testnet/tx/HASH.
+End-to-end run on December 30, 2026 through the live site. Every hash opens on stellar.expert.
+
+| Step | Transaction |
+| --- | --- |
+| Setup: Friendbot funds the operator | [`2c8d62b2d0…97e4b8`](https://stellar.expert/explorer/testnet/tx/2c8d62b2d053cd73528f6f48fdb03b4f35f4a2f93bf137f21c3e4788b397e4b8) |
+| Setup: operator adds a USDC trustline | [`100f1b6fee…0ff76d`](https://stellar.expert/explorer/testnet/tx/100f1b6fee01f8ce48dfced6d78a7ac60899674987a0ba584349e5b35b0ff76d) |
+| Setup: operator swaps 2,000 XLM for test USDC on the Stellar DEX | [`664bed433d…7c4ad1`](https://stellar.expert/explorer/testnet/tx/664bed433d274a85c740fe0eba61f9042320722fa9d731d2f87d9c87647c4ad1) |
+| Setup: three demo merchant accounts opened with sponsored reserves | [`13914e11f2…296417`](https://stellar.expert/explorer/testnet/tx/13914e11f26d0aff09d9c572c263852edfba7ea871e85be37f193d5c00296417) |
+| Demo family account opened with 30 test USDC | [`86f83b8586…3528d9`](https://stellar.expert/explorer/testnet/tx/86f83b8586d4c1059fc296f74aa7f0285554efc5728536c728694d588c3528d9) |
+| Family locks $25 USDC until release time (claimable balance) | [`f706d1c9eb…225d26`](https://stellar.expert/explorer/testnet/tx/f706d1c9eb671b3a2cbde8064fdaf28223e96286d0fbb29cad1775890f225d26) |
+| Release day: wallet opened with 0 XLM, sponsored, gift claimed | [`64ea56275b…ac17c9`](https://stellar.expert/explorer/testnet/tx/64ea56275bd9987b87b92bbeff2f173f28d7f313b40f493e0cce7ee672ac17c9) |
+| MPP checkout: $6.00 bus pass, fee paid by operator | [`8654949c8b…fa0945`](https://stellar.expert/explorer/testnet/tx/8654949c8bc8dd388c52743bd0eed4bb8b49640d56bf64e6bff7444e1ffa0945) |
+| MPP checkout: $8.00 meal, fee paid by operator | [`917dc25810…eddb46`](https://stellar.expert/explorer/testnet/tx/917dc25810800129e8557c0ce6aa0594e10e63ace4acc3968651ebb8b2eddb46) |
+
+Accounts:
+
+- Operator (fee payer and reserve sponsor): [`GCH76PYTO66AJ7KWLCXVVJAU4TVKBVELRRJ4TQU7FGFM72R7XRNDIUJL`](https://stellar.expert/explorer/testnet/account/GCH76PYTO66AJ7KWLCXVVJAU4TVKBVELRRJ4TQU7FGFM72R7XRNDIUJL)
+- Merchants: transit [`GCMAZGGCFL3ARA4RTEFBMGIPYIJ374N2L6KN2C3KBZAY3J3OXI5QHGNW`](https://stellar.expert/explorer/testnet/account/GCMAZGGCFL3ARA4RTEFBMGIPYIJ374N2L6KN2C3KBZAY3J3OXI5QHGNW), phone [`GBZQROGMWF5RNFIPZPJRF4BWXNUFAN3GUPS44SMJDRQLKUCJTRZPTXOA`](https://stellar.expert/explorer/testnet/account/GBZQROGMWF5RNFIPZPJRF4BWXNUFAN3GUPS44SMJDRQLKUCJTRZPTXOA), meal [`GDF2FFPTTMPDABLG5XYZ4VYHQCKGAVJW2SG3YXRTGN43YHC76UFJHPDO`](https://stellar.expert/explorer/testnet/account/GDF2FFPTTMPDABLG5XYZ4VYHQCKGAVJW2SG3YXRTGN43YHC76UFJHPDO)
+- Test-run wallet: [`GBOJ5WV7JGM7UOPG6RABJLK7RCL4AAIQYBWJWDHLSWNQEQLLG4LTTQNL`](https://stellar.expert/explorer/testnet/account/GBOJ5WV7JGM7UOPG6RABJLK7RCL4AAIQYBWJWDHLSWNQEQLLG4LTTQNL). End state checked on Horizon: 11.0000000 USDC, 0 XLM, account and trustline reserves sponsored by the operator.
+- USDC Stellar Asset Contract: `CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA`
+
+No custom Soroban contract is deployed. The app uses Stellar's built-in claimable balances, sponsored reserves and the USDC Stellar Asset Contract through MPP. The full list with labels is in `deployments/testnet.json` and on the live `/status` page.
 <!-- PROOF:END -->
 
 ## What's mocked or unfinished

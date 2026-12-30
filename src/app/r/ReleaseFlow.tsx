@@ -102,7 +102,9 @@ export default function ReleaseFlow() {
 
   const secondsLeft = kit.releaseAt - now;
   const locked = secondsLeft > 0;
-  const waiting = gifts ? usd(gifts.readyTotal === "0.0000000" ? gifts.lockedTotal : gifts.readyTotal) : null;
+  const giftTotal = gifts ? (gifts.readyTotal !== "0.0000000" ? gifts.readyTotal : gifts.lockedTotal) : null;
+  const inWallet = bal?.usdc && Number(bal.usdc) > 0 ? bal.usdc : null;
+  const waiting = giftTotal && giftTotal !== "0.0000000" ? usd(giftTotal) : inWallet ? usd(inWallet) : null;
   const hasReady = !!gifts && gifts.readyIds.length > 0;
 
   async function onUnlock(e: React.FormEvent) {
