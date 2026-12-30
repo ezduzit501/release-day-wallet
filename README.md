@@ -5,6 +5,7 @@
 Family sends money before release. It stays locked on Stellar until the release date. On release day the person scans a printed code, types a PIN, and the money is theirs. Then they pay for a bus pass, a phone plan or a meal through MPP checkout, without ever holding XLM.
 
 - **Live demo:** https://release-day-wallet.vercel.app (Stellar testnet, test money only)
+- **Demo video (59 s, captions, no audio):** [`demo/release-day-demo.mp4`](demo/release-day-demo.mp4), built from screenshots of a real run on the live site by [`scripts/video/make_video.py`](scripts/video/make_video.py)
 - **On-chain proof:** https://release-day-wallet.vercel.app/status and [the list below](#on-chain-proof-stellar-testnet)
 - **Built for:** Stellar Hacks: Full Orbit
 
@@ -159,6 +160,15 @@ End-to-end run on December 30, 2026 through the live site. Every hash opens on s
 | Release day: wallet opened with 0 XLM, sponsored, gift claimed | [`64ea56275b…ac17c9`](https://stellar.expert/explorer/testnet/tx/64ea56275bd9987b87b92bbeff2f173f28d7f313b40f493e0cce7ee672ac17c9) |
 | MPP checkout: $6.00 bus pass, fee paid by operator | [`8654949c8b…fa0945`](https://stellar.expert/explorer/testnet/tx/8654949c8bc8dd388c52743bd0eed4bb8b49640d56bf64e6bff7444e1ffa0945) |
 | MPP checkout: $8.00 meal, fee paid by operator | [`917dc25810…eddb46`](https://stellar.expert/explorer/testnet/tx/917dc25810800129e8557c0ce6aa0594e10e63ace4acc3968651ebb8b2eddb46) |
+
+Second run, recorded for the demo video (wallet [`GCXU6P…WZJX6`](https://stellar.expert/explorer/testnet/account/GCXU6PPJ6PYIZWPRT4FIOYVJ6GUYOQP46WV2M63HCGQOMPA5LK3WZJX6) ends with 10 USDC and 0 XLM):
+
+| Step | Transaction |
+| --- | --- |
+| Demo family account opened with 30 test USDC | [`ccd763d5fd…77ebcc`](https://stellar.expert/explorer/testnet/tx/ccd763d5fd8c5f67ee7c3055ab2e3f7ad11e585cca40c1af34145c164077ebcc) |
+| Family locks $25 USDC until release time | [`82ab6aa4e9…bb687b`](https://stellar.expert/explorer/testnet/tx/82ab6aa4e9eff99c27cb46d854971b17311caf3aa396c13413b293a930bb687b) |
+| Release day: wallet opened, gift claimed | [`988492a97c…ac87c2`](https://stellar.expert/explorer/testnet/tx/988492a97ce7c502c44f676e71b05aecbbd9c24d2107399370007ada65ac87c2) |
+| MPP checkout: $15.00 phone plan, fee paid by operator | [`54f4090e14…fed4cad3`](https://stellar.expert/explorer/testnet/tx/54f4090e1452f95f49f238100ae4db11bc72a59399f48cb75a7a6773fed4cad3) |
 
 Accounts:
 

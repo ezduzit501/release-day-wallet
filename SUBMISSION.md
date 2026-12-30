@@ -8,7 +8,7 @@
 - Live demo: https://release-day-wallet.vercel.app
 - GitHub: https://github.com/ezduzit501/release-day-wallet
 - On-chain proof page: https://release-day-wallet.vercel.app/status
-- Demo video: (add the YouTube or Vimeo link once it's uploaded)
+- Demo video: (paste the YouTube or Vimeo link here once it's uploaded; the file is demo/release-day-demo.mp4 in the repo)
 
 ## What it is
 
@@ -45,6 +45,7 @@ End-to-end run on December 30, 2026 through the live site:
 - MPP checkout, $6.00 bus pass: 8654949c8bc8dd388c52743bd0eed4bb8b49640d56bf64e6bff7444e1ffa0945
 - MPP checkout, $8.00 meal: 917dc25810800129e8557c0ce6aa0594e10e63ace4acc3968651ebb8b2eddb46
 - Demo family account opened: 86f83b8586d4c1059fc296f74aa7f0285554efc5728536c728694d588c3528d9
+- Second run, shown in the demo video: lock 82ab6aa4e9eff99c27cb46d854971b17311caf3aa396c13413b293a930bb687b, claim 988492a97ce7c502c44f676e71b05aecbbd9c24d2107399370007ada65ac87c2, MPP $15.00 phone plan 54f4090e1452f95f49f238100ae4db11bc72a59399f48cb75a7a6773fed4cad3
 - Operator: GCH76PYTO66AJ7KWLCXVVJAU4TVKBVELRRJ4TQU7FGFM72R7XRNDIUJL
 - Test wallet (11 USDC, 0 XLM, sponsored): GBOJ5WV7JGM7UOPG6RABJLK7RCL4AAIQYBWJWDHLSWNQEQLLG4LTTQNL
 - USDC SAC: CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA
