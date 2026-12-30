@@ -1,0 +1,7 @@
+{
+  "network": "stellar:testnet",
+  "note": "Filled in after the live testnet run. See README > On-chain proof.",
+  "operator": null,
+  "merchants": {},
+  "transactions": []
+}
