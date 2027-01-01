@@ -8,7 +8,7 @@
 - Live demo: https://release-day-wallet.vercel.app
 - GitHub: https://github.com/ezduzit501/release-day-wallet
 - On-chain proof page: https://release-day-wallet.vercel.app/status
-- Demo video: (paste the YouTube or Vimeo link here once it's uploaded; the file is demo/release-day-demo.mp4 in the repo)
+- Demo video: https://www.youtube.com/watch?v=mDIciipOyPc (the same file is demo/release-day-demo.mp4 in the repo)
 
 ## What it is
 

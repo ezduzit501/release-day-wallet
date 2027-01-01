@@ -5,7 +5,7 @@
 Family sends money before release. It stays locked on Stellar until the release date. On release day the person scans a printed code, types a PIN, and the money is theirs. Then they pay for a bus pass, a phone plan or a meal through MPP checkout, without ever holding XLM.
 
 - **Live demo:** https://release-day-wallet.vercel.app (Stellar testnet, test money only)
-- **Demo video (59 s, captions, no audio):** [`demo/release-day-demo.mp4`](demo/release-day-demo.mp4), built from screenshots of a real run on the live site by [`scripts/video/make_video.py`](scripts/video/make_video.py)
+- **Demo video (59 s, captions, no audio):** https://www.youtube.com/watch?v=mDIciipOyPc, also in the repo as [`demo/release-day-demo.mp4`](demo/release-day-demo.mp4), built from screenshots of a real run on the live site by [`scripts/video/make_video.py`](scripts/video/make_video.py)
 - **On-chain proof:** https://release-day-wallet.vercel.app/status and [the list below](#on-chain-proof-stellar-testnet)
 - **Built for:** Stellar Hacks: Full Orbit
 
